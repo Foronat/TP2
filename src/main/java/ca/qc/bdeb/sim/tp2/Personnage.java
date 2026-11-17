@@ -14,7 +14,7 @@ public class Personnage {
 
     // Physique
     protected Point2D velocite = VELOCITE_INITIALE.add(new Point2D(Math.random() * 50 - 25, 0));
-    protected Point2D acceleration = new Point2D(0, 100);
+    protected Point2D acceleration = new Point2D(0, 0);
 
     protected Color color;
     boolean toucheLeSol=false;
@@ -49,10 +49,13 @@ public class Personnage {
 
         boolean jump = Input.isKeyPressed(KeyCode.SPACE)
                 || Input.isKeyPressed(KeyCode.UP);
+        boolean down = Input.isKeyPressed(KeyCode.DOWN);
 // Sauter = donner une vitesse vers le haut
         if (toucheLeSol && jump) {
-            velocite = new Point2D(velocite.getX(), -300);
+            velocite = new Point2D(velocite.getX(), velocite.getY()-200);
             toucheLeSol = false;
+        }else if(down){
+            velocite=new Point2D(velocite.getX(),velocite.getY()+200);
         }
     }
     public void draw(GraphicsContext context) {
