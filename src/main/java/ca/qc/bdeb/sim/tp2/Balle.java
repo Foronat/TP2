@@ -17,7 +17,7 @@ public class Balle {
         this.couleur = couleur;
         this.rayon = rayon;
     }
-//eee
+//e
     public boolean enCollisionAvec(Balle autre) {
         var difference = position.subtract(autre.position);
         double distanceCarree = difference.dotProduct(difference);
