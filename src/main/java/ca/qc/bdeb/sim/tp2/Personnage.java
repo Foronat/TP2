@@ -54,7 +54,7 @@ public class Personnage {
         if (toucheLeSol && jump) {
             velocite = new Point2D(velocite.getX(), velocite.getY()-200);
             toucheLeSol = false;
-        }else if(down){
+        }else if(down && !toucheLeSol){
             velocite=new Point2D(velocite.getX(),velocite.getY()+200);
         }
     }
