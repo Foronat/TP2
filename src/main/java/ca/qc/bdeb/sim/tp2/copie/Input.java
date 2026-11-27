@@ -1,4 +1,4 @@
-package ca.qc.bdeb.sim.tp2;
+package ca.qc.bdeb.sim.tp2.copie;
 
 import javafx.scene.input.KeyCode;
 

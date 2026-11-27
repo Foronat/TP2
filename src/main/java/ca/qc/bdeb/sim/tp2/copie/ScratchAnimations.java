@@ -1,4 +1,4 @@
-package ca.qc.bdeb.sim.tp2;
+package ca.qc.bdeb.sim.tp2.copie;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.geometry.Point2D;
