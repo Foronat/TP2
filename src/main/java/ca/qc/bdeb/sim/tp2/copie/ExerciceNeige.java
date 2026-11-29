@@ -1,6 +1,7 @@
 package ca.qc.bdeb.sim.tp2.copie;
 
 
+import ca.qc.bdeb.sim.tp2.Input;
 import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.application.Platform;
