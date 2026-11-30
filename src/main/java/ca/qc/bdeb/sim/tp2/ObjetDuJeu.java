@@ -18,29 +18,17 @@ public abstract class ObjetDuJeu {
         this.acceleration = Point2D.ZERO;
     }
 
-    /**
-     * Met à jour la vitesse selon l'accélération,
-     * puis la position selon la vitesse.
-     */
     protected void updatePhysique(double deltaTemps) {
         velocite = velocite.add(acceleration.multiply(deltaTemps));
         position = position.add(velocite.multiply(deltaTemps));
     }
 
-    /**
-     * Par défaut, un objet ne fait que subir les lois de la physique.
-     * À redéfinir dans les sous-classes au besoin (avec super.update()).
-     */
     public void update(double deltaTemps) {
         updatePhysique(deltaTemps);
     }
 
-    /**
-     * Dessine l'objet à l'écran. À redéfinir dans les sous-classes.
-     */
     public abstract void draw(GraphicsContext context, Camera camera);
 
-    // ----- Getters de lecture facile -----
 
     public double getGauche() {
         return position.getX();
@@ -78,12 +66,6 @@ public abstract class ObjetDuJeu {
         return taille;
     }
 
-    // ----- Collisions -----
-
-    /**
-     * Collision entre deux rectangles : il n'y a PAS de collision si un des
-     * quatre cas suivants est vrai.
-     */
     public boolean enCollisionAvec(ObjetDuJeu autre) {
         return !(this.getDroite() < autre.getGauche()
                 || autre.getDroite() < this.getGauche()
@@ -91,12 +73,6 @@ public abstract class ObjetDuJeu {
                 || autre.getBas() < this.getHaut());
     }
 
-    // ----- Affichage -----
-
-    /**
-     * Dessine une image à la position de l'objet, selon la caméra.
-     * Évite de répéter ce code dans chaque sous-classe.
-     */
     protected void dessinerImage(GraphicsContext context, Camera camera, Image image) {
         var coordoEcran = camera.coordoEcran(position);
         context.drawImage(image,
@@ -104,9 +80,7 @@ public abstract class ObjetDuJeu {
                 taille.getX(), taille.getY());
     }
 
-    /**
-     * Contour jaune du rectangle de collision (mode débogage).
-     */
+
     public void drawDebug(GraphicsContext context, Camera camera) {
         var coordoEcran = camera.coordoEcran(position);
         context.setStroke(Color.YELLOW);

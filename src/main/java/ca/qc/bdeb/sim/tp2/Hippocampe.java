@@ -7,17 +7,17 @@ import javafx.scene.image.Image;
 import java.util.Random;
 
 /**
- * Un hippocampe du trio. Avance vers la droite en oscillant verticalement,
+ * Avance vers la droite en oscillant verticalement,
  * chacun avec sa propre amplitude et sa propre période.
  */
 public class Hippocampe extends Projectile {
     private static final Random random = new Random();
     private static final Image IMAGE = new Image("hippocampe.png");
 
-    private final double amplitude;  // entre 30 et 60, signe positif ou négatif au hasard
-    private final double periode;    // entre 1.0 et 3.0 secondes
-    private final double yInitial;   // y du centre de Gontrand au moment du tir
-    private double tempsTotal = 0;   // temps écoulé depuis la création du projectile
+    private final double amplitude;
+    private final double periode;
+    private final double yInitial;
+    private double tempsTotal = 0;
 
     public Hippocampe(Point2D centre) {
         super(centre, new Point2D(20, 36));
@@ -31,7 +31,7 @@ public class Hippocampe extends Projectile {
 
     /**
      * La physique de base s'occupe du déplacement horizontal.
-     * Ensuite on impose la hauteur : y = amplitude * sin(2π t / période) + yInitial
+     *  on impose la hauteur
      */
     @Override
     public void update(double deltaTemps) {

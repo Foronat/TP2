@@ -7,12 +7,8 @@ import javafx.scene.input.KeyCode;
 
 import java.util.ArrayList;
 
-/**
- * Le héros du jeu. Se déplace avec les flèches (par accélération),
- * lance des projectiles, perd des vies et devient invincible après un coup.
- */
 public class Gontrand extends ObjetDuJeu {
-    // ----- Constantes -----
+    // les constantes
     public static final int VIES_MAX = 4;
     private static final double ACCELERATION = 1000;      // px/s² quand on appuie
     private static final double DECELERATION = 500;       // px/s² quand on relâche
@@ -21,44 +17,38 @@ public class Gontrand extends ObjetDuJeu {
     private static final double DUREE_CLIGNOTEMENT = 0.25; // secondes
     private static final double DELAI_ENTRE_TIRS = 0.5;   // secondes
 
-    // Images chargées une seule fois (static)
+    // charge les images
     private static final Image IMAGE_REPOS = new Image("gontrand.png");
     private static final Image IMAGE_AVANT = new Image("gontrand-avant.png");
     private static final Image IMAGE_OUTCH = new Image("gontrand-outch.png");
 
-    // ----- Attributs -----
     private int vies = VIES_MAX;
-    // Temps écoulé depuis le dernier coup reçu. Au départ, on met la durée
-    // complète pour que Gontrand ne soit PAS invincible.
+    // invincibilité entre dommages
     private double tempsDepuisCoup = DUREE_INVINCIBLE;
-    // Temps écoulé depuis le dernier tir (au départ, il peut tirer tout de suite)
+    // temps entre tirs
     private double tempsDepuisTir = DELAI_ENTRE_TIRS;
     private TypeProjectile typeProjectile = TypeProjectile.ETOILE;
 
-    /**
-     * Crée Gontrand tout à gauche, au milieu verticalement.
-     */
+    // créer gontrand
     public Gontrand() {
         super(new Point2D(0, (Camera.HAUTEUR_FENETRE - 90) / 2.0), new Point2D(102, 90));
     }
 
     /**
-     * Met à jour Gontrand : lit le clavier, change l'accélération,
-     * applique la physique et limite la vitesse.
+     * update de gontrand selon la vitesse, accéleration et clavier
      */
     @Override
     public void update(double deltaTemps) {
-        // Les chronomètres avancent
+
         tempsDepuisCoup += deltaTemps;
         tempsDepuisTir += deltaTemps;
 
-        // Lecture du clavier
+        // clavier
         boolean gauche = Input.isKeyPressed(KeyCode.LEFT);
         boolean droite = Input.isKeyPressed(KeyCode.RIGHT);
         boolean haut = Input.isKeyPressed(KeyCode.UP);
         boolean bas = Input.isKeyPressed(KeyCode.DOWN);
 
-        // Même logique pour les deux axes : on réutilise la même méthode
         acceleration = new Point2D(
                 calculerAcceleration(velocite.getX(), gauche, droite),
                 calculerAcceleration(velocite.getY(), haut, bas));
@@ -68,8 +58,7 @@ public class Gontrand extends ObjetDuJeu {
         // Physique de base (vitesse += accélération, position += vitesse)
         super.update(deltaTemps);
 
-        // Si on a relâché les touches et que la vitesse a changé de signe,
-        // c'est qu'on a dépassé zéro : on arrête complètement sur cet axe
+        // verifie si on a depasser zéro
         double vx = arreterSiInversion(vitesseAvant.getX(), velocite.getX(), gauche || droite);
         double vy = arreterSiInversion(vitesseAvant.getY(), velocite.getY(), haut || bas);
 
@@ -80,12 +69,10 @@ public class Gontrand extends ObjetDuJeu {
     }
 
     /**
-     * Calcule l'accélération sur UN axe.
-     * Utilisée pour X (gauche/droite) et pour Y (haut/bas).
-     *
-     * @param vitesse  vitesse actuelle sur cet axe
-     * @param negatif  vrai si la touche vers le négatif (gauche ou haut) est appuyée
-     * @param positif  vrai si la touche vers le positif (droite ou bas) est appuyée
+     * calcule de l'accéleration sur l'axe
+     * vitesse actuelle sur cet axe
+     * négatif vrai si la touche vers le négatif (gauche ou haut) est appuyée
+     * positif vrai si la touche vers le positif (droite ou bas) est appuyée
      */
     private double calculerAcceleration(double vitesse, boolean negatif, boolean positif) {
         if (negatif) {
@@ -101,10 +88,7 @@ public class Gontrand extends ObjetDuJeu {
         }
     }
 
-    /**
-     * Retourne 0 si aucune touche n'est appuyée et que la vitesse vient de
-     * changer de signe (on a freiné trop loin). Sinon retourne la vitesse telle quelle.
-     */
+
     private double arreterSiInversion(double avant, double apres, boolean toucheAppuyee) {
         if (!toucheAppuyee && avant * apres <= 0) {
             return 0;
@@ -112,11 +96,7 @@ public class Gontrand extends ObjetDuJeu {
         return apres;
     }
 
-    /**
-     * Garde Gontrand dans le niveau et dans l'écran.
-     * Il ne peut pas reculer plus loin que la gauche de la caméra.
-     * À appeler après update().
-     */
+     // Garde Gontrand dans le niveau et dans l'écran.
     public void limiterDeplacement(Camera camera, double largeurNiveau) {
         double x = Math.clamp(position.getX(), camera.getX(), largeurNiveau - taille.getX());
         double y = Math.clamp(position.getY(), 0, Camera.HAUTEUR_FENETRE - taille.getY());
@@ -130,7 +110,7 @@ public class Gontrand extends ObjetDuJeu {
     }
 
     /**
-     * Essaie de lancer des projectiles. Retourne une liste vide si Gontrand
+     * Essaie de lancer des projectiles. Retourne une liste vide si
      * a tiré il y a moins de 0.5 s.
      */
     public ArrayList<Projectile> tirer(ArrayList<PoissonEnnemi> poissons) {
@@ -142,9 +122,7 @@ public class Gontrand extends ObjetDuJeu {
         return typeProjectile.creerProjectiles(getCentre(), poissons);
     }
 
-    /**
-     * Gontrand perd une vie, sauf s'il est déjà invincible.
-     */
+   // perdre des vies
     public void perdreVie() {
         if (estInvincible()) {
             return;
@@ -153,35 +131,26 @@ public class Gontrand extends ObjetDuJeu {
         tempsDepuisCoup = 0;
     }
 
-    /** Vrai pendant les 2 secondes qui suivent un coup. */
     public boolean estInvincible() {
         return tempsDepuisCoup < DUREE_INVINCIBLE;
     }
 
-    /** Redonne toutes les vies (touche R de débogage). */
     public void redonnerVies() {
         vies = VIES_MAX;
     }
 
-    /** Change pour un projectile différent de l'actuel (quand on touche un baril). */
     public void changerProjectile() {
         typeProjectile = typeProjectile.autreAuHasard();
     }
 
-    /**
-     * Replace Gontrand au début d'un niveau (tout à gauche, au milieu).
-     * Il garde ses vies et son projectile.
-     */
+    // place gontrand au début du niveau
     public void recommencerNiveau() {
         position = new Point2D(0, (Camera.HAUTEUR_FENETRE - taille.getY()) / 2.0);
         velocite = Point2D.ZERO;
         acceleration = Point2D.ZERO;
     }
 
-    /**
-     * Dessine Gontrand. Pendant l'invincibilité, il clignote
-     * (0.25 s visible, 0.25 s invisible, ...) et affiche l'image « outch ».
-     */
+    // fait clignoter gontrand
     @Override
     public void draw(GraphicsContext context, Camera camera) {
         if (estInvincible()) {
@@ -198,7 +167,7 @@ public class Gontrand extends ObjetDuJeu {
         }
     }
 
-    // ----- Getters / setters -----
+    // getter/setter
 
     public int getVies() {
         return vies;

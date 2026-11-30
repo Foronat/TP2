@@ -8,32 +8,28 @@ public class Camera {
 
     private Point2D positionCamera = new Point2D(0, 0);
 
-    /**
-     * Transforme une position du monde en position sur l'écran.
-     */
+    //point 2d de la position de l'ecran
     public Point2D coordoEcran(Point2D positionMonde) {
         return positionMonde.subtract(positionCamera);
     }
 
     /**
-     * Suit Gontrand. La caméra avance quand la gauche de Gontrand dépasse
-     * 1/5 de l'écran, ne recule jamais et s'arrête à la fin du niveau.
+    camera suit gontrand
+     si gontrand depasse 1/5 de l'ecran elle arrete
      */
     public void update(ObjetDuJeu gontrand, double largeurNiveau) {
         double x = positionCamera.getX();
 
-        // Avance pour garder Gontrand à 1/5 de l'écran (jamais de recul)
+        //avance avec gontrand
         x = Math.max(x, gontrand.getGauche() - LARGEUR_FENETRE / 5.0);
 
-        // Ne montre pas plus loin que la fin du niveau
+      // fin du niveau
         x = Math.min(x, largeurNiveau - LARGEUR_FENETRE);
 
         positionCamera = new Point2D(x, 0);
     }
 
-    /**
-     * Vrai si l'objet est (au moins en partie) dans l'écran.
-     */
+    // check si un objet se trouve dans l'écran
     public boolean estVisible(ObjetDuJeu objet) {
         return objet.getDroite() > getX()
                 && objet.getGauche() < getX() + LARGEUR_FENETRE

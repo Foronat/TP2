@@ -6,10 +6,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 
-/**
- * Une partie complète. C'est la seule classe du modèle que le Main connaît :
- * il appelle update() puis draw() à chaque image.
- */
 public class Partie {
     // Les trois états possibles de la partie
     private enum Etat {EN_COURS, PAUSE, FIN}
@@ -25,19 +21,14 @@ public class Partie {
     private boolean debug = false;         // touche D
     private boolean debugChamp = false;    // touche F
 
-    /**
-     * Démarre une nouvelle partie au niveau 1.
-     */
+    // démarre une partie
     public Partie() {
         gontrand = new Gontrand();
         niveau = new Niveau(1, gontrand);
     }
 
-    // ----- Logique -----
 
-    /**
-     * Fait avancer la partie d'une image.
-     */
+   // faire avancer d'une image
     public void update(double deltaTemps) {
         gererTouches();
 
@@ -45,27 +36,20 @@ public class Partie {
             niveau.update(deltaTemps);
 
             if (gontrand.getVies() <= 0) {
-                // Plus de vies : partie perdue
                 etat = Etat.FIN;
             } else if (niveau.finNiveau()) {
                 niveauSuivant();
             }
         } else if (etat == Etat.FIN) {
-            // On attend 3 secondes avant de retourner à l'accueil
             tempsFin += deltaTemps;
         }
-        // En pause : rien n'avance
 
-        // À faire une seule fois par image, à la toute fin
         Input.viderTouchesNouvelles();
     }
 
-    /**
-     * Gère les touches « spéciales » (pause, débogage). Chacune agit une seule fois
-     * par pression grâce à isKeyJustPressed.
-     */
+
     private void gererTouches() {
-        // Pause : bascule entre EN_COURS et PAUSE (impossible après la fin)
+        // entre EN_COURS et PAUSE
         if (Input.isKeyJustPressed(KeyCode.P)) {
             if (etat == Etat.EN_COURS) {
                 etat = Etat.PAUSE;
@@ -74,7 +58,7 @@ public class Partie {
             }
         }
 
-        // Affichages de débogage
+        // affichages de débogage
         if (Input.isKeyJustPressed(KeyCode.D)) {
             debug = !debug;
         }
@@ -82,7 +66,7 @@ public class Partie {
             debugChamp = !debugChamp;
         }
 
-        // Débogage de la logique : seulement quand on joue
+        // Débogage de la logique quand on joue
         if (etat == Etat.EN_COURS) {
             if (Input.isKeyJustPressed(KeyCode.Q)) {
                 gontrand.setTypeProjectile(TypeProjectile.ETOILE);
@@ -102,27 +86,17 @@ public class Partie {
         }
     }
 
-    /**
-     * Passe au niveau suivant : tout est recréé, sauf Gontrand
-     * (qui garde ses vies et son projectile).
-     */
+
     private void niveauSuivant() {
         niveau = new Niveau(niveau.getNumero() + 1, gontrand);
     }
 
-    /**
-     * Vrai quand les 3 secondes de « FIN DE PARTIE » sont écoulées :
-     * le Main peut alors retourner à l'accueil.
-     */
+
     public boolean doitRetournerAccueil() {
         return etat == Etat.FIN && tempsFin >= DUREE_FIN_PARTIE;
     }
 
-    // ----- Affichage -----
 
-    /**
-     * Dessine la partie au complet.
-     */
     public void draw(GraphicsContext context) {
         niveau.draw(context);
         dessinerBarreDeVie(context);
@@ -141,8 +115,7 @@ public class Partie {
         }
 
         if (etat == Etat.PAUSE) {
-            // Rectangle noir à moitié transparent par-dessus tout l'écran
-            context.setFill(Color.rgb(0, 0, 0, 0.5));
+            context.setFill(Color.BLACK);
             context.fillRect(0, 0, Camera.LARGEUR_FENETRE, Camera.HAUTEUR_FENETRE);
             dessinerTexteCentre(context, "PAUSE", Color.WHITE, 40);
         } else if (etat == Etat.FIN) {
@@ -155,7 +128,6 @@ public class Partie {
      * et icône du projectile actuel.
      */
     private void dessinerBarreDeVie(GraphicsContext context) {
-        // Partie remplie : proportionnelle aux vies (2 vies sur 4 = 75 px)
         double largeurRemplie = LARGEUR_BARRE_VIE * gontrand.getVies() / Gontrand.VIES_MAX;
         context.setFill(Color.WHITE);
         context.fillRect(10, 10, largeurRemplie, 15);
@@ -163,15 +135,10 @@ public class Partie {
         // Le contour de la barre complète est toujours dessiné
         context.setStroke(Color.WHITE);
         context.strokeRect(10, 10, LARGEUR_BARRE_VIE, 15);
-
-        // Projectile actuellement utilisé
         context.drawImage(gontrand.getTypeProjectile().getImage(),
                 10 + LARGEUR_BARRE_VIE + 10, 5, 25, 25);
     }
 
-    /**
-     * Texte de débogage sous la barre de vie.
-     */
     private void dessinerTexteDebug(GraphicsContext context) {
         context.setFill(Color.WHITE);
         context.setFont(Font.font(11));
@@ -181,9 +148,6 @@ public class Partie {
         context.fillText("Position Gontrand: " + niveau.getPourcentageParcouru() + "%", 10, 71);
     }
 
-    /**
-     * Écrit un texte centré au milieu de l'écran.
-     */
     private void dessinerTexteCentre(GraphicsContext context, String texte, Color couleur, double taille) {
         context.setFill(couleur);
         context.setFont(Font.font(taille));

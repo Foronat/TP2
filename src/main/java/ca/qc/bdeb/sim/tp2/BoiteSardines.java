@@ -7,8 +7,7 @@ import javafx.scene.image.Image;
 import java.util.ArrayList;
 
 /**
- * Boîte de sardines enrichies en protons (charge +900). Elle est attirée
- * par les poissons ennemis (charge -900) grâce au champ électrique.
+sardine de gontrand, sa charge c'est les protons
  */
 public class BoiteSardines extends Projectile {
     private static final Image IMAGE = new Image("sardines.png");
@@ -16,21 +15,17 @@ public class BoiteSardines extends Projectile {
     private static final double MASSE = 1;
     private static final double VITESSE_MAX = 400; // px/s
 
-    // Référence vers la liste de poissons du niveau (elle se met à jour toute seule)
+    // reference la liste du niveau des poissons enemies
     private final ArrayList<PoissonEnnemi> poissons;
 
     public BoiteSardines(Point2D centre, ArrayList<PoissonEnnemi> poissons) {
         super(centre, new Point2D(35, 29));
         this.poissons = poissons;
-        // La vélocité initiale est zéro (déjà le cas par défaut)
+        // La vélocité initiale est zéro par défaut
     }
 
     /**
-     * À chaque image :
-     * 1. champ électrique au centre de la boîte
-     * 2. force = champ * charge, puis accélération = force / masse
-     * 3. physique de base (vitesse, puis position)
-     * 4. vitesse limitée à 400 px/s et rebond en haut et en bas
+     * champ electrique au centre de l'image, il est selon la charge
      */
     @Override
     public void update(double deltaTemps) {
@@ -48,9 +43,7 @@ public class BoiteSardines extends Projectile {
         rebondir();
     }
 
-    /**
-     * Rebondit sur le haut et le bas de l'écran : la vitesse verticale s'inverse.
-     */
+    // calcule du rebond sur le bord de l'ecran
     private void rebondir() {
         if (getHaut() < 0) {
             position = new Point2D(position.getX(), 0);

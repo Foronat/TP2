@@ -4,24 +4,9 @@ import javafx.geometry.Point2D;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-/**
- * Classe utilitaire qui fournit une méthode pour dessiner une flèche sur
- * un GraphicsContext2D dans un Canvas JavaFX
- */
 public class UtilitairesDessins {
-    // Classe de méthodes static seulement, pas d'instances autorisées
     private UtilitairesDessins() {}
 
-    /**
-     * Dessine le vecteur fourni à partir d'un certain point sur l'écran.
-     * <p>
-     * Si le vecteur a un module de plus de 80, une longueur maximale de 80 est utilisée
-     * (question d'éviter d'afficher des vecteurs inutilement trop gros sur toute la largeur de l'écran)
-     *
-     * @param origineEcran Point de départ du vecteur (en pixels, sur l'écran)
-     * @param vecteur      Vecteur à dessiner avec une flèche
-     * @param context      Contexte graphique du Canvas
-     */
     public static void dessinerVecteurForce(Point2D origineEcran, Point2D vecteur, GraphicsContext context) {
         if (vecteur.getX() != vecteur.getX()) {
             throw new IllegalArgumentException("Erreur dans les maths, probablement due à une division par zéro");
@@ -30,7 +15,7 @@ public class UtilitairesDessins {
         double longueurMax = 80;
         double forceMax = 80;
 
-        // Calcule la longueur du vecteur comme un pourcentage de la force maximale affichée
+        // calcule la longueur du vecteur comme un pourcentage de la force maximale affichée
         double pourcentage = Math.clamp(vecteur.magnitude(), 0, forceMax) / forceMax;
 
         dessinerVecteur(
@@ -53,19 +38,18 @@ public class UtilitairesDessins {
                 origineEcran.getX() - rayon, origineEcran.getY() - rayon,
                 rayon * 2, rayon * 2);
 
-        // Magnitude proche de zéro : pas de tête de flèche
+        // taille du vecteur proche de zéro
         if (vecteur.dotProduct(vecteur) < rayon * rayon) {
 			context.restore();
             return;
 		}
 
-        // Corps de la flèche
         context.strokeLine(
                 origineEcran.getX(), origineEcran.getY(),
                 finEcran.getX(), finEcran.getY()
         );
 
-        // Tête de la flèche
+        // bout de la flèche
         context.translate(finEcran.getX(), finEcran.getY());
         context.rotate(Math.toDegrees(Math.atan2(vecteur.getY(), vecteur.getX())));
         context.fillPolygon(

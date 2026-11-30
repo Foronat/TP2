@@ -23,11 +23,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import java.util.Random;
 
-/**
- * Point d'entrée du programme. Contient seulement du JavaFX :
- * la fenêtre et les trois scènes (accueil, infos, jeu).
- * Aucune logique de jeu ici : tout est dans la classe Partie.
- */
+
 public class MainJavaFX extends Application {
     private static final double LARGEUR = Camera.LARGEUR_FENETRE; // 900
     private static final double HAUTEUR = Camera.HAUTEUR_FENETRE; // 520
@@ -42,9 +38,7 @@ public class MainJavaFX extends Application {
         launch(args);
     }
 
-    /**
-     * Prépare la fenêtre et affiche l'écran d'accueil.
-     */
+
     @Override
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
@@ -56,11 +50,7 @@ public class MainJavaFX extends Application {
         stage.show();
     }
 
-    /**
-     * Scène du jeu : un seul canvas qui occupe toute la fenêtre.
-     * Une nouvelle Partie est créée à chaque appel, donc chaque clic
-     * sur Jouer! commence une partie neuve.
-     */
+    // canva de fenetre et scene de jeu
     private Scene sceneJeu() {
         var root = new Pane();
         var scene = new Scene(root, LARGEUR, HAUTEUR);
@@ -97,10 +87,7 @@ public class MainJavaFX extends Application {
         return scene;
     }
 
-    /**
-     * Escape dans le jeu : on arrête l'AnimationTimer (important!) puis on
-     * retourne à l'accueil. Toute autre touche est transmise à Input.
-     */
+    // bouton escape
     private void toucheJeu(KeyCode code, AnimationTimer timer) {
         if (code == KeyCode.ESCAPE) {
             timer.stop();
@@ -112,13 +99,10 @@ public class MainJavaFX extends Application {
 
     // ----- Scène 1 : Accueil -----
 
-    /**
-     * Écran d'accueil : logo, bouton Jouer! et bouton Infos.
-     * Escape ferme le programme.
-     */
+    // ecran d'acceuil du jeu
     private Scene sceneAccueil() {
         var root = new StackPane();
-        root.setStyle("-fx-background-color: #2A7FFF;");
+        root.setStyle(String.valueOf(Color.LIGHTBLUE));
         var scene = new Scene(root, LARGEUR, HAUTEUR);
 
         // Logo ajusté à la hauteur de la fenêtre (proportions conservées)
@@ -143,21 +127,14 @@ public class MainJavaFX extends Application {
         return scene;
     }
 
-    /**
-     * Escape dans l'accueil : on ferme le programme.
-     */
+    //ferme le programme
     private void toucheAccueil(KeyCode code) {
         if (code == KeyCode.ESCAPE) {
             Platform.exit();
         }
     }
 
-    // ----- Scène 2 : Infos -----
 
-    /**
-     * Écran d'informations : titre, poisson au hasard, noms de l'équipe,
-     * texte explicatif et bouton Retour. Escape retourne à l'accueil.
-     */
     private Scene sceneInfos() {
         var root = new VBox(15);
         root.setAlignment(Pos.CENTER);

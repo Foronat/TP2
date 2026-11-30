@@ -6,31 +6,29 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * Garde en mémoire l'état du clavier (classe statique, comme dans les notes).
- * Le Main modifie l'état, les objets du jeu le consultent.
+ * Garde en mémoire l'état du clavier (classe statique, comme dans les notes)
+ * basé sur l'exercice animation 5
  */
 public class Input {
-    // Touches actuellement enfoncées
+
     private static final Set<KeyCode> touches = new HashSet<>();
-    // Touches enfoncées depuis la dernière image (pour P, D, F... qui doivent
-    // agir UNE seule fois même si on garde le doigt dessus)
+
     private static final Set<KeyCode> touchesNouvelles = new HashSet<>();
 
-    /** Vrai tant que la touche est maintenue. */
+
     public static boolean isKeyPressed(KeyCode code) {
         return touches.contains(code);
     }
 
-    /** Vrai seulement à l'image où la touche vient d'être enfoncée. */
+    // Vrai seulement à l'image où la touche vient d'être enfoncée
     public static boolean isKeyJustPressed(KeyCode code) {
         return touchesNouvelles.contains(code);
     }
 
-    /** Appelée par le Main quand une touche est enfoncée ou relâchée. */
+    // Appelée par le Main quand une touche est enfoncée ou relâchée
     public static void setKeyPressed(KeyCode code, boolean appuie) {
         if (appuie) {
             // Si elle n'était pas déjà enfoncée, c'est une nouvelle pression
-            // (JavaFX répète l'événement quand on garde la touche)
             if (!touches.contains(code)) {
                 touchesNouvelles.add(code);
             }
@@ -40,12 +38,12 @@ public class Input {
         }
     }
 
-    /** À appeler à la fin de chaque image de jeu. */
+
     public static void viderTouchesNouvelles() {
         touchesNouvelles.clear();
     }
 
-    /** Efface tout (au début d'une nouvelle partie). */
+    // Efface tout (au début d'une nouvelle partie)
     public static void reset() {
         touches.clear();
         touchesNouvelles.clear();
