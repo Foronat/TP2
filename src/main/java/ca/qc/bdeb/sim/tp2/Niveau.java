@@ -107,14 +107,14 @@ public class Niveau {
 
         // 5. Collisions puis nettoyage
         testerCollisions();
-        retirerObjetsInutiles();
+        deleteObjet();
     }
 
     /**
      * Crée entre 1 et 5 poissons qui arrivent depuis la droite de l'écran.
      */
     private void creerGroupeDePoissons() {
-        int nombre = 1 + random.nextInt(5); // 1 à 5
+        int nombre = 1 + random.nextInt(2+numero); // 1 à 5
         double xDepart = camera.getX() + Camera.LARGEUR_FENETRE;
         for (int i = 0; i < nombre; i++) {
             poissons.add(new PoissonEnnemi(numero, xDepart));
@@ -147,7 +147,7 @@ public class Niveau {
     /**
      * Retire des listes les objets qui ne serviront plus (mémoire).
      */
-    private void retirerObjetsInutiles() {
+    private void deleteObjet() {
         // Un poisson est inutile quand il est complètement sorti par la gauche
         poissons.removeIf(poisson -> poisson.getDroite() < camera.getX());
         // Un projectile est inutile dès qu'il n'est plus visible à l'écran
@@ -157,7 +157,7 @@ public class Niveau {
     /**
      * Vrai quand Gontrand touche le côté droit du niveau.
      */
-    public boolean estTermine() {
+    public boolean finNiveau() {
         return gontrand.getDroite() >= LARGEUR_NIVEAU;
     }
 

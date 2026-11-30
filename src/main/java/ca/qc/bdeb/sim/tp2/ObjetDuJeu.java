@@ -50,6 +50,10 @@ public abstract class ObjetDuJeu {
         return position.getX() + taille.getX();
     }
 
+    public Point2D getAcceleration() {
+        return acceleration;
+    }
+
     public double getHaut() {
         return position.getY();
     }

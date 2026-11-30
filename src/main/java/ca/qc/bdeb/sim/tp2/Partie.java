@@ -47,7 +47,7 @@ public class Partie {
             if (gontrand.getVies() <= 0) {
                 // Plus de vies : partie perdue
                 etat = Etat.FIN;
-            } else if (niveau.estTermine()) {
+            } else if (niveau.finNiveau()) {
                 niveauSuivant();
             }
         } else if (etat == Etat.FIN) {
